@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>EL CAPITXN — A World Made for EL</title>
+<meta name="description" content="A world made for EL — EL CAPITXN, by Little Girls of Capi. Site em criação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: #000;
+    color: #f0eeee;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    overflow-x: hidden;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: max(28px, env(safe-area-inset-top)) 20px max(18px, env(safe-area-inset-bottom));
+    position: relative;
+  }
+  /* brilhos suaves sobre o preto: vinho à esquerda, azul-petróleo à direita */
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+  }
+  body::before {
+    background:
+      radial-gradient(55% 38% at 12% 34%, rgba(118, 31, 43, .34), transparent 70%),
+      radial-gradient(55% 38% at 88% 62%, rgba(10, 74, 94, .38), transparent 70%);
+  }
+  body::after {
+    background: radial-gradient(70% 50% at 50% 50%, transparent 55%, rgba(0,0,0,.75) 100%);
+  }
+  main {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 2.4svh, 26px);
+  }
+  .eyebrow {
+    font-family: Cinzel, serif;
+    font-size: clamp(.58rem, 2.4vw, .78rem);
+    letter-spacing: .42em;
+    text-indent: .42em;
+    color: #cbb9a6;
+  }
+  h1 {
+    font-family: Cinzel, serif;
+    font-weight: 500;
+    font-size: clamp(2rem, 9.5vw, 4.6rem);
+    letter-spacing: .14em;
+    text-indent: .14em;
+    line-height: 1.08;
+    background: linear-gradient(180deg, #ffffff, #d8d2cc 55%, #9d968f);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .subtitle {
+    font-family: Cinzel, serif;
+    font-size: clamp(.66rem, 3vw, 1rem);
+    letter-spacing: .5em;
+    text-indent: .5em;
+    color: #d9cfc4;
+  }
+  .scene {
+    position: relative;
+    width: min(100%, 920px);
+    height: clamp(210px, 38svh, 380px);
+    margin-top: clamp(4px, 1.5svh, 18px);
+  }
+  .scene img {
+    position: absolute;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .bat {
+    left: -2%;
+    top: 2%;
+    width: min(56%, 470px);
+    filter: brightness(1.12) saturate(1.05) drop-shadow(0 0 26px rgba(150, 40, 55, .35));
+    animation: floatBat 7s ease-in-out infinite;
+  }
+  .dolphin {
+    right: -2%;
+    bottom: -4%;
+    width: min(52%, 430px);
+    filter: brightness(1.1) drop-shadow(0 0 26px rgba(40, 140, 175, .35));
+    animation: floatDolphin 8s ease-in-out infinite;
+  }
+  @keyframes floatBat {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-9px) rotate(1deg); }
+  }
+  @keyframes floatDolphin {
+    0%, 100% { transform: translateY(0) rotate(1deg); }
+    50% { transform: translateY(-11px) rotate(-1deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bat, .dolphin { animation: none; }
+  }
+  .message {
+    font-size: clamp(1.55rem, 6.5vw, 2.6rem);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: .04em;
+    color: #f4efe9;
+  }
+  .message small {
+    display: block;
+    margin-top: 8px;
+    font-family: Cinzel, serif;
+    font-style: normal;
+    font-size: clamp(.6rem, 2.6vw, .8rem);
+    letter-spacing: .34em;
+    text-indent: .34em;
+    color: #b9ada0;
+  }
+  .divider {
+    width: min(240px, 55vw);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(216, 200, 178, .65), transparent);
+  }
+  footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding-top: 18px;
+  }
+  .signature {
+    font-size: clamp(1.25rem, 5vw, 1.7rem);
+    font-style: italic;
+    color: #e9dfd2;
+  }
+  .credits {
+    font-size: .68rem;
+    line-height: 1.5;
+    color: rgba(200, 190, 178, .55);
+    max-width: 92vw;
+  }
+  .credits a { color: inherit; }
+  @media (min-width: 760px) {
+    .scene { height: clamp(300px, 42svh, 430px); }
+    .bat { left: 1%; }
+    .dolphin { right: 1%; }
+  }
+</style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">LITTLE GIRLS OF CAPI</p>
+    <h1>EL CAPITXN</h1>
+    <p class="subtitle">A WORLD MADE FOR EL</p>
+
+    <div class="scene" aria-hidden="true">
+      <img class="bat" src="assets/bat.png" alt="">
+      <img class="dolphin" src="assets/dolphin.png" alt="">
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+    <p class="message">Site em criação
+      <small>사이트 제작 중 · COMING SOON</small>
+    </p>
+  </main>
+
+  <footer>
+    <p class="signature">Little Girls of Capi</p>
+    <p class="credits">Imagens via Wikimedia Commons:
+      <a href="https://commons.wikimedia.org/wiki/File:Myotis_capaccinii_0105b_cropped.jpg" target="_blank" rel="noopener">morcego, FAL</a> ·
+      <a href="https://commons.wikimedia.org/wiki/File:Eilat_Dolphin_Reef_(1).jpg" target="_blank" rel="noopener">golfinho, CC BY-SA 4.0</a>.
+    </p>
+  </footer>
+</body>
+</html>
