@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="EL CAPITXN — A WORLD MADE FOR EL. Um universo criado por Little Girls of Capi. Site em construção.">
+  <title>EL CAPITXN - A WORLD MADE FOR EL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #08090d;
+      --paper: #eee9e3;
+      --muted: #aaa19b;
+      --wine: #8d2638;
+      --blue: #12627a;
+      --gold: #b8a27b;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      overflow-x: hidden;
+      color: var(--paper);
+      background:
+        radial-gradient(ellipse at 8% 28%, rgba(112, 24, 43, .28), transparent 42%),
+        radial-gradient(ellipse at 91% 62%, rgba(10, 77, 99, .30), transparent 44%),
+        #08090d;
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      background: radial-gradient(ellipse at center, transparent 48%, rgba(0,0,0,.48) 100%);
+    }
+    .page {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, 1440px);
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: max(28px, env(safe-area-inset-top)) clamp(22px, 5vw, 76px) max(22px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 9px;
+      padding-top: clamp(12px, 3vh, 34px);
+    }
+    .eyebrow {
+      margin: 0;
+      color: #c6b8aa;
+      font: 500 .66rem/1.4 Cinzel, serif;
+      letter-spacing: .34em;
+    }
+    h1 {
+      margin: 0;
+      max-width: 900px;
+      font: 500 clamp(2rem, 6.3vw, 5.2rem)/1.08 Cinzel, serif;
+      letter-spacing: .09em;
+      color: #f1ece7;
+      text-wrap: balance;
+    }
+    .subtitle {
+      margin: 0;
+      color: #c8beb5;
+      font: 400 clamp(.72rem, 1.6vw, .95rem)/1.5 Cinzel, serif;
+      letter-spacing: .42em;
+    }
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: clamp(230px, 37vh, 420px);
+      display: grid;
+      place-items: center;
+      margin: clamp(14px, 3vh, 34px) 0 0;
+    }
+    .creatures {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .creatures img {
+      position: absolute;
+      width: min(43%, 440px);
+      max-height: 100%;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+      filter: drop-shadow(0 0 25px rgba(0,0,0,.25));
+    }
+    .bat {
+      left: 0;
+      top: 5%;
+      filter: drop-shadow(0 0 25px rgba(139,35,53,.25));
+      animation: drift-left 8s ease-in-out infinite;
+    }
+    .dolphin {
+      right: 0;
+      bottom: 0;
+      filter: drop-shadow(0 0 25px rgba(18,98,122,.28));
+      animation: drift-right 9s ease-in-out infinite;
+    }
+    .crown {
+      position: relative;
+      z-index: 1;
+      width: clamp(76px, 12vw, 132px);
+      aspect-ratio: 1.25;
+      filter: drop-shadow(0 0 20px rgba(184,162,123,.20));
+    }
+    .crown svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    @keyframes drift-left {
+      0%,100% { transform: translate3d(0,0,0) rotate(-1deg); }
+      50% { transform: translate3d(0,-9px,0) rotate(1deg); }
+    }
+    @keyframes drift-right {
+      0%,100% { transform: translate3d(0,0,0) rotate(1deg); }
+      50% { transform: translate3d(0,-11px,0) rotate(-1deg); }
+    }
+    .navigation {
+      position: relative;
+      z-index: 2;
+      margin: clamp(16px, 3vh, 34px) 0 0;
+      padding: 0;
+    }
+    .nav-heading {
+      margin: 0 0 12px;
+      text-align: center;
+      color: #b8ada3;
+      font: 400 .62rem/1.5 Cinzel, serif;
+      letter-spacing: .3em;
+    }
+    .wave-field {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      padding: 10px 0;
+      isolation: isolate;
+    }
+    .wave-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .wave-art path {
+      fill: none;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+    .wave-red { stroke: rgba(175, 54, 72, .64); }
+    .wave-blue { stroke: rgba(47, 142, 166, .64); }
+    .wave-soft { opacity: .43; }
+    .nav-link {
+      position: relative;
+      align-self: center;
+      display: inline-block;
+      max-width: 92%;
+      padding: 7px 15px;
+      color: #eee9e3;
+      text-decoration: none;
+      text-align: center;
+      font: 500 clamp(.76rem, 2.1vw, 1.03rem)/1.3 Cinzel, serif;
+      letter-spacing: .19em;
+      text-shadow: 0 2px 14px #050609, 0 0 22px #050609, 0 0 32px #050609;
+      transition: color .25s ease, letter-spacing .25s ease;
+    }
+    .nav-link:hover, .nav-link:focus-visible {
+      color: #d9c39b;
+      letter-spacing: .25em;
+      outline: none;
+    }
+    .nav-link:focus-visible { text-decoration: underline; text-underline-offset: 7px; }
+    .construction {
+      position: relative;
+      z-index: 2;
+      margin: clamp(22px, 4vh, 42px) auto 0;
+      text-align: center;
+    }
+    .construction p {
+      margin: 0;
+      color: #e5ddd5;
+      font: italic 500 clamp(1.2rem, 3.5vw, 1.8rem)/1.2 "Cormorant Garamond", Georgia, serif;
+    }
+    .construction small {
+      display: block;
+      margin-top: 7px;
+      color: #9d9690;
+      font: 400 .58rem/1.5 Cinzel, serif;
+      letter-spacing: .25em;
+    }
+    footer {
+      position: relative;
+      z-index: 2;
+      margin-top: auto;
+      padding-top: 34px;
+      text-align: center;
+    }
+    .signature {
+      margin: 0;
+      color: #d8cec3;
+      font: italic 1.18rem/1.3 "Cormorant Garamond", Georgia, serif;
+    }
+    .footnote {
+      margin: 7px 0 0;
+      color: rgba(190,181,171,.48);
+      font: 400 .57rem/1.5 "Cormorant Garamond", Georgia, serif;
+      letter-spacing: .05em;
+    }
+    @media (min-width: 800px) {
+      .page { padding-left: clamp(50px, 8vw, 120px); padding-right: clamp(50px, 8vw, 120px); }
+      .hero { min-height: clamp(290px, 39vh, 440px); }
+      .creatures img { width: min(39%, 470px); }
+      .wave-field { min-height: 360px; }
+    }
+    @media (max-width: 520px) {
+      .page { padding-left: 18px; padding-right: 18px; }
+      header { padding-top: 10px; }
+      h1 { letter-spacing: .055em; }
+      .subtitle { letter-spacing: .25em; }
+      .hero { min-height: 220px; margin-top: 8px; }
+      .creatures img { width: 48%; }
+      .bat { left: -5%; }
+      .dolphin { right: -5%; }
+      .wave-field { min-height: 292px; }
+      .nav-link { letter-spacing: .12em; padding: 7px 9px; }
+      footer { padding-top: 25px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <p class="eyebrow">LITTLE GIRLS OF CAPI APRESENTA</p>
+      <h1>EL CAPITXN</h1>
+      <p class="subtitle">A WORLD MADE FOR EL</p>
+    </header>
+
+    <section class="hero" aria-label="Universo visual de EL CAPITXN">
+      <div class="creatures" aria-hidden="true">
+        <img class="bat" src="assets/bat.png" alt="">
+        <img class="dolphin" src="assets/dolphin.png" alt="">
+      </div>
+      <div class="crown" aria-hidden="true">
+        <svg viewBox="0 0 160 128" role="img">
+          <path d="M18 91 L8 31 L48 59 L79 10 L111 59 L152 31 L141 91 Z"
+                fill="rgba(184,162,123,.13)" stroke="#b8a27b" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M18 91 L141 91 L135 108 L24 108 Z"
+                fill="rgba(184,162,123,.18)" stroke="#b8a27b" stroke-width="3"/>
+          <path d="M8 31 L18 91 M48 59 L57 91 M79 10 L80 91 M111 59 L103 91 M152 31 L141 91"
+                fill="none" stroke="#d3c09a" stroke-width="1.5" opacity=".7"/>
+          <circle cx="8" cy="28" r="4" fill="#a52d42"/>
+          <circle cx="79" cy="9" r="4" fill="#a52d42"/>
+          <circle cx="152" cy="28" r="4" fill="#a52d42"/>
+        </svg>
+      </div>
+    </section>
+
+    <nav class="navigation" aria-label="Navegação principal">
+      <p class="nav-heading">EXPLORE ESTE UNIVERSO</p>
+      <div class="wave-field">
+        <svg class="wave-art" viewBox="0 0 1200 360" preserveAspectRatio="none" aria-hidden="true">
+          <path class="wave-red" stroke-width="1.35" d="M-30 42 C120 5 170 91 300 55 S480 8 610 53 S820 104 950 48 S1110 8 1230 49"/>
+          <path class="wave-red wave-soft" stroke-width="2.2" d="M-30 55 C100 19 190 104 315 67 S485 20 620 65 S825 117 960 61 S1110 22 1230 62"/>
+          <path class="wave-blue" stroke-width="1.35" d="M-30 91 C100 132 190 45 320 91 S490 137 620 91 S820 38 960 94 S1110 133 1230 91"/>
+          <path class="wave-blue wave-soft" stroke-width="2.2" d="M-30 106 C105 146 195 61 325 106 S495 152 625 106 S825 53 965 109 S1115 148 1230 106"/>
+          <path class="wave-red" stroke-width="1.1" d="M-30 155 C105 112 200 193 330 154 S500 112 630 155 S830 201 965 153 S1115 113 1230 154"/>
+          <path class="wave-blue" stroke-width="1.2" d="M-30 204 C100 245 195 160 325 205 S495 250 625 204 S825 153 965 207 S1115 245 1230 205"/>
+          <path class="wave-red wave-soft" stroke-width="2" d="M-30 253 C110 211 200 291 330 252 S500 209 630 253 S830 300 965 251 S1115 211 1230 252"/>
+          <path class="wave-blue wave-soft" stroke-width="2" d="M-30 303 C110 344 200 259 330 304 S500 349 630 303 S830 251 965 305 S1115 344 1230 303"/>
+          <path class="wave-red" stroke-width="1" d="M-30 318 C110 359 200 274 330 319 S500 364 630 318 S830 266 965 320 S1115 359 1230 318"/>
+        </svg>
+        <a class="nav-link" href="#historia">A HISTÓRIA</a>
+        <a class="nav-link" href="#fandom">O FANDOM</a>
+        <a class="nav-link" href="#projetos">NOSSOS PROJETOS</a>
+        <a class="nav-link" href="#livro">O LIVRO</a>
+        <a class="nav-link" href="#album">O ÁLBUM</a>
+        <a class="nav-link" href="#letras">ALÉM DAS LETRAS</a>
+        <a class="nav-link" href="#entrevistas">AS ENTREVISTAS</a>
+      </div>
+    </nav>
+
+    <section class="construction" aria-label="Aviso de construção">
+      <p>Um universo está sendo construído.</p>
+      <small>SITE EM CONSTRUÇÃO · VOLTE EM BREVE</small>
+    </section>
+
+    <footer>
+      <p class="signature">Little Girls of Capi</p>
+      <p class="footnote">Feito com carinho pelas LGOC. Algumas frequências ainda estão encontrando seu caminho.</p>
+    </footer>
+  </div>
+</body>
+</html>
